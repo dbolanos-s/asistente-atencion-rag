@@ -2,6 +2,8 @@
 
 Fecha: 22 de diciembre de 2026.
 
+> **Cierre, 23 de diciembre de 2026.** El plan preveía redactar con Claude. Se decidió terminar el proyecto como demostración sin costo: el modo oficial copia frases literales de los documentos y Claude queda como opción desactivada, nunca ejecutada con el modelo real. El resto del plan se conserva como se escribió, salvo los nombres de los modos.
+
 ## 1. Problema
 
 El personal de soporte contesta las mismas preguntas buscando en manuales largos. Un asistente puede hacerlo, pero si inventa una tarifa o un requisito, el error lo paga el cliente. Regla de este proyecto: **si no hay respaldo escrito, no se responde; se deriva a una persona.**
@@ -58,7 +60,7 @@ PostgreSQL 17 + pgvector en Docker (5433)
 | Índice vectorial | Ninguno: búsqueda exacta | Con decenas de fragmentos, un índice aproximado solo agrega error | HNSW, cuando haya miles de fragmentos |
 | Citas | Función [Citations](https://platform.claude.com/docs/en/build-with-claude/citations) de la API | Devuelve punteros válidos al texto y `cited_text` no se cobra como salida | Pedir las citas en el prompt: el modelo puede inventarlas |
 | «No hay respaldo» | Marca de texto exacta, `SIN_RESPALDO` | Citations no se puede combinar con salidas estructuradas (la API devuelve 400) | Un JSON con `respondible: true/false` |
-| Clave ausente | Cliente **simulado**, rotulado en la interfaz y en cada registro | Permite probar sin pagar | Presentarlo como el modelo real |
+| Modo sin costo | Respuesta **extractiva**, rotulada en la interfaz y en cada registro | Permite usar la aplicación sin pagar | Presentarla como texto de un modelo |
 
 ## 6. Modelo y precios
 

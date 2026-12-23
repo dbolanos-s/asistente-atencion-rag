@@ -53,7 +53,7 @@ async function preguntar(texto) {
 }
 
 await pagina.goto(URL);
-await pagina.getByText("Modo simulado.").waitFor();
+await pagina.getByText("Demostración.").waitFor();
 await guardar("01-inicio");
 
 const respondida = await preguntar("¿Cuánto cuesta un envío a Galápagos?");

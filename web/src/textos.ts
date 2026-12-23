@@ -2,7 +2,7 @@ import type { EstadoTicket } from "./api";
 
 const MOTIVOS: Record<string, string> = {
   sin_fragmentos_cercanos: "Ningún documento trata este tema",
-  sin_respaldo: "Los documentos no contestan esta pregunta",
+  sin_respaldo: "No encontré una frase que conteste esta pregunta",
   frase_sin_cita: "Se descartó: una frase no tenía cita",
   cita_inexistente: "Se descartó: la cita no está en el documento",
   cifra_sin_respaldo: "Se descartó: una cifra no aparece en la cita",

@@ -10,7 +10,7 @@ Para que puedas explicar y defender el proyecto. Un consejo: lee el código de c
 
 **Preguntas de entrevista**
 
-1. *¿Qué es RAG?* Generación aumentada por recuperación: primero se buscan textos relacionados con la pregunta y luego el modelo responde usando esos textos, no su memoria.
+1. *¿Qué es RAG?* Generación aumentada por recuperación: primero se buscan textos relacionados con la pregunta y luego un modelo responde usando esos textos, no su memoria. Mi demostración hace la primera parte y copia una frase literal; la parte que genera texto está programada, pero desactivada.
 2. *¿Por qué no entrenar un modelo con los documentos?* Porque cambiarían los precios y habría que reentrenar, y porque un modelo entrenado no puede señalar de qué párrafo salió una frase.
 3. *¿Por qué separar calibración y prueba?* Si ajusto el umbral con las mismas preguntas con las que mido, el resultado sale mejor de lo que será con preguntas nuevas.
 
@@ -34,17 +34,17 @@ Para que puedas explicar y defender el proyecto. Un consejo: lee el código de c
 
 ## Hito 3. Respuesta, filtros y tickets
 
-**Qué se hizo y por qué.** El modelo redacta, pero no tiene la última palabra. `verificacion.py` comprueba cada frase con reglas simples. Cuando algo falla, el resultado siempre es el mismo: un ticket.
+**Qué se hizo y por qué.** La demostración copia una frase literal y no usa IA generativa. El mismo flujo admite un modelo de lenguaje, que tampoco tendría la última palabra: `verificacion.py` comprueba cada frase con reglas simples. Cuando algo falla, el resultado siempre es el mismo: un ticket.
 
 **Lee, en este orden:** `backend/app/asistente.py`, `generador.py`, `verificacion.py` y `tests/test_verificacion.py`.
 
 **Preguntas de entrevista**
 
-1. *¿Cómo evitas que invente?* Con tres capas: solo recibe los documentos encontrados, debe citar cada frase y el código verifica que la cita y las cifras existan. No lo garantiza al 100 %: puede interpretar mal una cita real.
+1. *¿Cómo evitas que invente?* La demostración solo copia frases que existen, así que no redacta nada propio; aun así puede copiar una que no contesta. Para el modo con Claude hay tres capas: recibe solo los documentos encontrados, debe citar cada frase y el código verifica la cita y las cifras.
 2. *¿Por qué no pediste un JSON?* La función de citas de la API no se puede combinar con salidas estructuradas; preferí citas confiables y una marca de texto para «sin respaldo».
 3. *¿Qué es una inyección de prompt?* Texto que intenta pasar por instrucción. Trato preguntas y documentos como datos, el modelo no tiene herramientas y un documento sospechoso espera aprobación humana.
 4. *¿Cómo pruebas código que llama a una API de pago?* `Generador` es una interfaz. En las pruebas uso un generador falso o el SDK real con la red reemplazada, así que no gasto nada.
-5. *¿Ya lo mediste con Claude?* **Di la verdad:** «La integración está hecha y probada con la red simulada; la medición con el modelo real está pendiente». Cambia esta respuesta cuando la ejecutes.
+5. *¿Usa Claude?* **Di la verdad:** «La integración está programada y probada con red simulada, pero nunca la ejecuté con el modelo real. La demostración responde con frases literales, sin costo».
 
 **Tu turno.** Escribe una prueba para esta frase con la cita «Se hacen dos intentos.»: «No se hacen dos intentos». Verás que el filtro la acepta. ¿Cómo lo detectarías?
 
@@ -73,7 +73,7 @@ Para que puedas explicar y defender el proyecto. Un consejo: lee el código de c
 
 1. *¿Qué mides además de aciertos?* Derivación innecesaria. Un asistente que siempre deriva nunca inventa, pero no sirve.
 2. *¿Qué es el percentil 95 y por qué usarlo?* El 95 % de las consultas tarda eso o menos. El promedio esconde las lentas.
-3. *¿Qué resultado te sorprendió?* El filtro de similitud frena solo 1 de 10 preguntas sin respuesta. El modelo de embeddings da valores altos a casi todo, así que la decisión depende de los otros filtros.
-4. *¿Qué harías con más tiempo?* Ejecutar la evaluación con Claude, probar un modelo de reordenamiento y ampliar las preguntas con dudas de clientes reales.
+3. *¿Qué resultado te sorprendió?* El filtro de similitud frena solo 1 de 10 preguntas sin respuesta. El modelo de embeddings da valores altos a casi todo, así que la decisión depende de los otros filtros. También que encontrar no es responder: la búsqueda acierta en 27 de 30, pero el modo extractivo contesta bien solo 3.
+4. *¿Qué harías con más tiempo?* Elegir la frase por significado y no por palabras, ajustándolo con las preguntas de calibración; probar un modelo de reordenamiento y ampliar las preguntas con dudas de clientes reales.
 
-**Tu turno.** Cuando tengas la clave, sigue los pasos de `docs/costos.md`, llena `revision-manual.csv` y actualiza la tabla pendiente del README.
+**Tu turno.** Ejecuta `uv run python -m evaluacion.respuestas` (es gratis) y abre `respuestas.json`. Explica con tus palabras por qué falló R24.

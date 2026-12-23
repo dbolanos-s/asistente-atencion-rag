@@ -27,3 +27,4 @@ Thumbs.db
 backend/modelos/
 *.tsbuildinfo
 web/capturas-tmp/
+datos/evaluacion/resultados/revision-manual.csv
