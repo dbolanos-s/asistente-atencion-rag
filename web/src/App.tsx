@@ -47,9 +47,9 @@ export function App() {
             ))}
           </nav>
         </div>
-        {estado?.generador === "simulado" && (
-          <p className="franja-simulado">
-            <strong>Modo simulado.</strong> Las respuestas son frases copiadas de los documentos; no las redacta Claude.
+        {estado?.generador === "extractivo" && (
+          <p className="franja-modo">
+            <strong>Demostración.</strong> Cada respuesta es una frase copiada de los documentos. No la redacta una IA.
           </p>
         )}
       </header>

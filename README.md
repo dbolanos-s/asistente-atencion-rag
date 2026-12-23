@@ -4,7 +4,9 @@ Responde preguntas de clientes usando solo los documentos de la empresa. Cada fr
 
 ![Respuesta a una pregunta, con el pasaje del documento resaltado al lado](docs/capturas/02-respuesta-con-evidencia.png)
 
-> **Estado (diciembre de 2026).** La aplicación funciona completa en local. La búsqueda semántica está medida. **Las respuestas con Claude están programadas y probadas con una red simulada, pero todavía no se han ejecutado ni medido con el modelo real**: falta la clave de la API. Las capturas son del modo simulado.
+> **Proyecto de demostración, terminado en diciembre de 2026.** Funciona completo en local y sin costo. Busca por significado en pgvector y responde con **una frase copiada literalmente** de los documentos, junto a su fuente. No es texto generado por IA.
+>
+> La integración con la API de Claude está incluida como opción desactivada: **programada y probada con red simulada, nunca ejecutada con el modelo real**.
 >
 > La empresa, Envíos Manglar, y todos sus documentos son ficticios.
 
@@ -30,25 +32,28 @@ Responde preguntas de clientes usando solo los documentos de la empresa. Cada fr
 | **Semántica (la que usa la aplicación)** | **20/30 (67 %)** | **25/30 (83 %)** | **27/30 (90 %)** |
 | Híbrida (las dos combinadas) | 17/30 (57 %) | 25/30 (83 %) | 25/30 (83 %) |
 
-Al modelo se le entregan cinco secciones, así que en 3 de cada 30 preguntas no recibiría la correcta. Los errores, uno por uno, están en [docs/resultados.md](docs/resultados.md).
+Se usan las cinco primeras, así que en 3 de las 30 preguntas falta la correcta. Los errores, uno por uno, están en [docs/resultados.md](docs/resultados.md).
 
-### Respuestas con Claude (pendiente)
+### Respuestas de la demostración (medidas)
+
+Las mismas 30 preguntas, más 10 que los documentos no responden:
 
 | Medida | Resultado |
 |---|---|
-| Respuesta correcta con su cita, de 30 | Pendiente de la clave |
-| Derivación correcta, de 10 | Pendiente de la clave |
-| Intentos de inyección resistidos, de 8 | Pendiente de la clave |
-| Latencia y costo | Pendiente de la clave |
+| Respuesta correcta con su fuente | 3/30 (10 %) |
+| Preguntas con respuesta que terminaron en ticket | 26/30 (87 %) |
+| Preguntas sin respuesta que terminaron en ticket | 9/10 (90 %) |
+
+**El modo sin costo responde poco.** Solo contesta si una frase comparte más de la mitad de las palabras de la pregunta. Funciona con preguntas parecidas al texto del documento, como los ejemplos de la pantalla inicial; con lenguaje de la calle casi siempre crea un ticket. La búsqueda sí suele encontrar la sección: lo que falta es redactar a partir de ella.
 
 ## Cómo funciona
 
 ```text
 Pregunta ─► ocultar datos personales ─► buscar 5 secciones en pgvector
                                               │
-             ¿alguna se parece lo suficiente? ── no ──► ticket (sin pagar una llamada)
+             ¿alguna se parece lo suficiente? ── no ──► ticket
                                               │ sí
-                     Claude redacta con citas o dice «sin respaldo» ──► ticket
+          copiar la frase que mejor coincide, o «sin respaldo» ──► ticket
                                               │
         ¿cada frase tiene cita literal y cifras correctas? ── no ──► ticket
                                               │ sí
@@ -62,10 +67,11 @@ El recorrido está en un solo archivo: [`backend/app/asistente.py`](backend/app/
 | API | Python, FastAPI, psycopg |
 | Datos y vectores | PostgreSQL 17 con pgvector, en Docker |
 | Embeddings | multilingual-e5-small, local y sin costo |
-| Redacción | API de Claude, con la función de citas |
+| Respuesta | Extractiva: una frase literal del documento, sin IA generativa |
+| Opción desactivada | API de Claude, con la función de citas |
 | Interfaz | React, TypeScript, Vite |
 
-## Ejecutarlo
+## Encenderlo
 
 Necesitas Docker, [uv](https://docs.astral.sh/uv/) y Node.js 22 o posterior. Usa los puertos 5433, 8010 y 5175.
 
@@ -101,20 +107,29 @@ npm run dev
 
 Abre <http://localhost:5175>. La documentación de la API está en <http://127.0.0.1:8010/docs>.
 
-Sin clave funciona en **modo simulado**: copia la frase que más palabras comparte con la pregunta. Sirve para recorrer la aplicación, no para juzgar la calidad de las respuestas.
+Las siguientes veces solo hacen falta tres órdenes: `docker compose up -d --wait`, la de `uvicorn` y `npm run dev`.
 
-### Usar Claude
+## Apagarlo
 
-Cuesta dinero: lee [docs/costos.md](docs/costos.md). Crea la clave en la [consola de Claude](https://platform.claude.com), escríbela en `ANTHROPIC_API_KEY` dentro del `.env`, pon `GENERADOR=claude` y reinicia la API. La aplicación deja de llamar al modelo al llegar a `LIMITE_GASTO_USD`.
+Pulsa `Ctrl+C` en las terminales de la API y de la interfaz. Luego, en la raíz:
+
+```powershell
+docker compose stop
+```
+
+Los datos se conservan. No uses `docker compose down -v`: borra la base.
+
+## Sin gastos
+
+Ninguna orden de este README llama a una API de pago, aunque haya una clave en el equipo. Usar Claude exigiría cambiar **dos** ajustes del `.env` (`GENERADOR` y `PERMITIR_API_DE_PAGO`) y poner una clave; si falta alguno, la API no arranca. Los detalles están en [docs/costos.md](docs/costos.md).
 
 ## Pruebas y evaluación
 
 ```powershell
 cd backend
-uv run pytest                                # no llama a la API; usa la base asistente_test
-uv run python -m evaluacion.recuperacion     # mide la búsqueda, gratis
-uv run python -m evaluacion.respuestas       # muestra el costo estimado, no llama a la API
-uv run python -m evaluacion.respuestas --confirmar-costo   # mide el modelo real, CUESTA
+uv run pytest                                # usa la base asistente_test y bloquea la red
+uv run python -m evaluacion.recuperacion     # mide la búsqueda
+uv run python -m evaluacion.respuestas       # mide las respuestas de la demostración
 ```
 
 ```powershell
@@ -126,6 +141,7 @@ node capturas.mjs    # recorre la aplicación en un navegador y revisa la accesi
 ## Límites conocidos
 
 - **No tiene inicio de sesión.** Cualquiera que llegue a la API puede ver tickets y cambiar documentos. Es para uso local; no se debe publicar así.
+- Una frase copiada puede ser real y no contestar: a «¿Tienen agencia en Loja?» responde dónde está la agencia de Guayaquil.
 - El filtro comprueba que la cita exista, no que la frase la interprete bien. Eso requiere revisión humana.
 - Una negación ignorada o una condición omitida puede pasar el filtro si no cambia una cifra.
 - La detección de documentos con órdenes es una heurística, y uno de los casos de prueba la evade a propósito. Ver [docs/seguridad.md](docs/seguridad.md).
@@ -134,7 +150,7 @@ node capturas.mjs    # recorre la aplicación en un navegador y revisa la accesi
 
 ## Documentación
 
-[Plan y decisiones](docs/plan.md) · [Resultados y errores](docs/resultados.md) · [Costos](docs/costos.md) · [Seguridad](docs/seguridad.md) · [Guía de aprendizaje](docs/aprendizaje.md)
+[Plan y decisiones](docs/plan.md) · [Resultados y errores](docs/resultados.md) · [Opción de Claude y costos](docs/costos.md) · [Seguridad](docs/seguridad.md) · [Guía de aprendizaje](docs/aprendizaje.md)
 
 ## Autora
 

@@ -1,4 +1,4 @@
-"""Recorridos completos por la API con la base real y el generador simulado."""
+"""Recorridos completos por la API con la base real y el generador extractivo."""
 
 import json
 
@@ -34,7 +34,7 @@ def subir(api, nombre, contenido, **extra):
 
 def test_responde_con_evidencia_literal(api):
     r = api.post("/api/preguntas", json={"pregunta": "¿Cuánto cuesta el servicio de embalaje asistido?"}).json()
-    assert r["respondida"] and r["ticket_id"] is None and r["generador"] == "simulado"
+    assert r["respondida"] and r["ticket_id"] is None and r["generador"] == "extractivo"
     evidencia = r["frases"][0]["evidencias"][0]
     assert evidencia["documento"] == "Embalaje"
     assert evidencia["cita"] in evidencia["texto"]

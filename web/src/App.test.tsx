@@ -22,7 +22,7 @@ const evidencia = (id: number, cita: string) => ({
 beforeEach(() => {
   llamadas.length = 0;
   rutas = {
-    "GET /api/estado": () => [200, { generador: "simulado", modelo: null }],
+    "GET /api/estado": () => [200, { generador: "extractivo", modelo: null }],
     "GET /api/tickets": () => [200, []],
     "GET /api/huecos": () => [200, []],
     "GET /api/documentos": () => [200, []],
@@ -57,7 +57,7 @@ test("cada frase muestra su propia evidencia resaltada", async () => {
       respondida: true,
       motivo: null,
       ticket_id: null,
-      generador: "simulado",
+      generador: "extractivo",
       frases: [
         { texto: "Haz esto.", evidencias: [evidencia(1, "Primera frase.")] },
         { texto: "Luego aquello.", evidencias: [evidencia(2, "Tercera frase.")] },
@@ -82,7 +82,7 @@ test("sin respaldo muestra el ticket y su motivo", async () => {
   abrir();
   await preguntar("¿Van a Colombia?");
   expect(await screen.findByText("T-0007")).toBeVisible();
-  expect(screen.getByText(/Los documentos no contestan esta pregunta/)).toBeVisible();
+  expect(screen.getByText(/No encontré una frase que conteste esta pregunta/)).toBeVisible();
 });
 
 test("si la API falla, la pregunta no se pierde", async () => {
@@ -93,16 +93,16 @@ test("si la API falla, la pregunta no se pierde", async () => {
   expect(screen.getByText(/Tu pregunta sigue en el cuadro de texto/)).toBeVisible();
 });
 
-test("avisa cuando las respuestas son simuladas", async () => {
+test("avisa que las respuestas son frases copiadas de los documentos", async () => {
   abrir();
-  expect(await screen.findByText("Modo simulado.")).toBeVisible();
+  expect(await screen.findByText("Demostración.")).toBeVisible();
 });
 
 test("no muestra el aviso cuando responde Claude", async () => {
   rutas["GET /api/estado"] = () => [200, { generador: "claude", modelo: "claude-opus-5-6" }];
   abrir();
   await waitFor(() => expect(llamadas).toContain("GET /api/estado"));
-  expect(screen.queryByText("Modo simulado.")).not.toBeInTheDocument();
+  expect(screen.queryByText("Demostración.")).not.toBeInTheDocument();
 });
 
 test("volver a probar informa lo que sigue pendiente y lo que se cubrió", async () => {

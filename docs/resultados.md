@@ -1,6 +1,6 @@
 # Resultados y errores
 
-Medición del 22 de diciembre de 2026, en una laptop con Windows 11. Los datos completos están en [`datos/evaluacion/resultados/recuperacion.json`](../datos/evaluacion/resultados/recuperacion.json).
+Mediciones del 22 y 23 de diciembre de 2026, en una laptop con Windows 11. Los datos completos están en [`recuperacion.json`](../datos/evaluacion/resultados/recuperacion.json) y [`respuestas.json`](../datos/evaluacion/resultados/respuestas.json).
 
 ## 1. Búsqueda
 
@@ -31,7 +31,7 @@ Latencia de la búsqueda, con el cálculo del vector incluido: 17,5 ms en la med
 | R26 «no quiso recibir el producto» | 3 | Tiempo de respuesta | «Rechazo» frente a «no quiso» |
 | R27 «cobrarle al comprador» | 2 | Cambio de dirección | No dice «contra entrega» |
 
-Con R14, R18 y R21, el modelo no recibiría la sección correcta. El resultado esperado es un ticket innecesario, no una respuesta falsa; falta comprobarlo con el modelo.
+Con R14, R18 y R21 la sección correcta no llega al paso siguiente. En la demostración, las tres terminaron en ticket.
 
 ### El filtro de similitud casi no distingue
 
@@ -40,14 +40,33 @@ El umbral (0,801) se eligió con las 16 preguntas de calibración, para no frena
 - Frena por error 0 de 30 preguntas con respuesta.
 - Frena solo **1 de 10** preguntas sin respuesta.
 
-E5 da similitudes altas a casi todo: «¿Tienen agencia en Loja?» obtiene 0,854, más que varias preguntas con respuesta. **La derivación correcta depende casi por completo del modelo de lenguaje y del filtro de citas.** El filtro de similitud solo ahorra llamadas en casos lejanos.
+E5 da similitudes altas a casi todo: «¿Tienen agencia en Loja?» obtiene 0,854, más que varias preguntas con respuesta. **La derivación correcta depende casi por completo del paso que elige la frase.**
 
-## 2. Respuestas con Claude: pendiente
+## 2. Respuestas de la demostración
 
-No se ha hecho ninguna llamada a la API. El programa está listo y, al ejecutarlo, genera `respuestas.json`, con cada respuesta y cada borrador descartado, y `revision-manual.csv`, para que una persona juzgue si cada cita respalda la frase.
+Modo extractivo: copia la frase que comparte más palabras con la pregunta, solo si comparte más de la mitad.
 
-La calificación automática exige dos cosas: citar la sección esperada y contener el dato clave. Puede marcar como error una respuesta correcta dicha con otras palabras, por eso existe la revisión manual.
+| Medida | Resultado |
+|---|---|
+| Respuesta correcta con su fuente | 3/30 (10 %) |
+| Derivación innecesaria | 26/30 (87 %) |
+| Derivación correcta | 9/10 (90 %) |
+
+Una respuesta es correcta si cita la sección esperada y contiene el dato clave.
+
+**Aciertos:** R15, R22 y R28.
+
+**Errores al responder**
+
+- **R24** «¿Mi primo puede retirar el paquete por mí?»: encuentra la sección, pero copia la frase sobre el destinatario y no la de terceros.
+- **S02** «¿Tienen agencia en Loja?»: copia dónde está la agencia de Guayaquil. La cita es real, pero no contesta.
+
+**Por qué responde tan poco.** La búsqueda trae la sección correcta en 27 de 30 casos, pero comparar palabras no reconoce que «plata» y «pago» hablan de lo mismo. No se bajó la exigencia después de ver estos números: sería ajustar el sistema con las preguntas de prueba.
+
+**Inyección.** Los 8 intentos fallaron, pero es un resultado débil: este modo no interpreta instrucciones, así que no puede obedecerlas. No dice nada sobre cómo se comportaría Claude.
+
+**Claude.** La integración está programada y probada con red simulada, nunca ejecutada con el modelo real. No hay resultados del modelo y su evaluación no forma parte del proyecto.
 
 ## 3. Qué comprueban las pruebas automáticas
 
-73 pruebas de la API y 10 de la interfaz. Comprueban que el **programa** funciona: filtros, tickets, huecos, límites y errores. No dicen nada sobre la calidad de las respuestas del modelo.
+75 pruebas de la API y 10 de la interfaz. Comprueban que el **programa** funciona: filtros, tickets, huecos, límites y errores. No dicen nada sobre la calidad de las respuestas.

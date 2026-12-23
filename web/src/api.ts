@@ -16,7 +16,7 @@ export type Respuesta = {
   motivo: string | null;
   frases: Frase[];
   ticket_id: number | null;
-  generador: "simulado" | "claude";
+  generador: "extractivo" | "claude";
 };
 
 export type EstadoTicket = "abierto" | "en_curso" | "resuelto";
@@ -53,7 +53,7 @@ export type Documento = {
 };
 
 export type EstadoSistema = {
-  generador: "simulado" | "claude";
+  generador: "extractivo" | "claude";
   modelo: string | null;
   embedder: string;
   gasto_usd: number;

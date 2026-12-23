@@ -1,8 +1,9 @@
 """Redacta la respuesta a partir de los fragmentos. Hay dos versiones con la misma forma:
 
-- GeneradorClaude: llama a la API de Claude (de pago).
-- GeneradorSimulado: copia una frase del fragmento más cercano. Permite probar todo lo demás gratis,
-  pero NO mide nada sobre la calidad del modelo.
+- GeneradorExtractivo: copia una frase literal de los documentos. No usa IA generativa, no sale a la red
+  y no cuesta nada. Es el modo oficial de la demostración.
+- GeneradorClaude: llama a la API de Claude (de pago). Opción desactivada: programada y probada con una
+  red simulada, nunca ejecutada con el modelo real.
 """
 
 import json
@@ -152,10 +153,10 @@ def _palabras(texto: str) -> set[str]:
     return {p[:5] for p in re.findall(r"\w{4,}", texto.lower())}
 
 
-class GeneradorSimulado:
+class GeneradorExtractivo:
     """Copia la frase que comparte más palabras con la pregunta, si comparte más de la mitad."""
 
-    nombre = "simulado"
+    nombre = "extractivo"
     modelo = None
 
     def redactar(self, pregunta: str, fragmentos: list[Encontrado]) -> Borrador:

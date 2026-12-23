@@ -17,7 +17,9 @@ class Config(BaseSettings):
     model_config = SettingsConfigDict(env_file=RAIZ / ".env", extra="ignore")
 
     database_url: str
-    generador: Literal["simulado", "claude"] = "simulado"
+    generador: Literal["extractivo", "claude"] = "extractivo"
+    # Seguro aparte: sin esto en true, GENERADOR=claude no arranca aunque haya una clave.
+    permitir_api_de_pago: bool = False
     anthropic_api_key: SecretStr = SecretStr("")
     modelo_claude: str = "claude-opus-5-6"
     esfuerzo_claude: Literal["low", "medium", "high"] = "low"

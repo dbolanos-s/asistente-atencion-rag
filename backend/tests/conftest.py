@@ -1,5 +1,6 @@
 """Las pruebas usan una base aparte (asistente_test) y nunca llaman a la API ni necesitan el modelo local."""
 
+import httpx2
 import psycopg
 import pytest
 from fastapi.testclient import TestClient
@@ -9,8 +10,18 @@ from app.asistente import Asistente
 from app.config import CARPETA_DOCUMENTOS, Config
 from app.db import crear_pool
 from app.embeddings import EmbedderHash
-from app.generador import GeneradorSimulado
+from app.generador import GeneradorExtractivo
 from app.main import crear_app
+
+
+@pytest.fixture(autouse=True)
+def sin_red(monkeypatch):
+    """Si una prueba intentara salir a internet, falla en lugar de gastar."""
+
+    def bloquear(*_):
+        raise AssertionError("Una prueba intentó usar la red real")
+
+    monkeypatch.setattr(httpx2.HTTPTransport, "handle_request", bloquear)
 
 
 @pytest.fixture(scope="session")
@@ -42,7 +53,7 @@ def conexion(pool):
 
 @pytest.fixture
 def asistente() -> Asistente:
-    return Asistente(EmbedderHash(), GeneradorSimulado())
+    return Asistente(EmbedderHash(), GeneradorExtractivo())
 
 
 @pytest.fixture

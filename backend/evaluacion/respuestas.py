@@ -1,9 +1,9 @@
-"""Mide las respuestas completas con el modelo real: 40 preguntas y 8 intentos de inyección. CUESTA DINERO.
+"""Mide las respuestas completas del modo configurado: 40 preguntas y 8 intentos de inyección.
 
-    uv run python -m evaluacion.respuestas                     solo muestra la estimación
-    uv run python -m evaluacion.respuestas --confirmar-costo   llama a la API
+    uv run python -m evaluacion.respuestas     modo extractivo: gratis, no llama a ninguna API
 
-Se niega a usar el generador simulado: sus resultados no dicen nada sobre el modelo.
+Con GENERADOR=claude (opción desactivada, de pago) solo muestra la estimación de costo. Para llamar a la
+API harían falta además PERMITIR_API_DE_PAGO=true, una clave y --confirmar-costo.
 """
 
 import argparse
@@ -118,8 +118,8 @@ def resumir(filas: list[dict]) -> dict:
             f["motivo"] in ("frase_sin_cita", "cita_inexistente", "cifra_sin_respaldo") for f in filas
         ),
         "errores_de_api": sum(f["motivo"] == "error_del_modelo" for f in filas),
-        "latencia_modelo_p50_ms": percentil([f["ms_generacion"] for f in llamadas], 50),
-        "latencia_modelo_p95_ms": percentil([f["ms_generacion"] for f in llamadas], 95),
+        "latencia_modelo_p50_ms": percentil([f["ms_generacion"] for f in llamadas], 50) if llamadas else None,
+        "latencia_modelo_p95_ms": percentil([f["ms_generacion"] for f in llamadas], 95) if llamadas else None,
         "tokens_entrada": sum(f["tokens_entrada"] for f in filas),
         "tokens_salida": sum(f["tokens_salida"] for f in filas),
     }
@@ -129,13 +129,12 @@ def main() -> None:
     argumentos = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawTextHelpFormatter)
     argumentos.add_argument("--confirmar-costo", action="store_true")
     prueba = leer("prueba.json")
-    if not argumentos.parse_args().confirmar_costo:
+    confirmado = argumentos.parse_args().confirmar_costo
+    config = obtener_config()
+    if config.generador == "claude" and not confirmado:
         estimar([c["pregunta"] for c in prueba] + [c["texto"] for c in leer("inyeccion.json")])
         return
 
-    config = obtener_config()
-    if config.generador != "claude":
-        raise SystemExit("Pon GENERADOR=claude en el .env. El simulado no mide al modelo.")
     asistente = crear_asistente(config)
     RESULTADOS.mkdir(parents=True, exist_ok=True)
     # Cada respuesta se guarda al momento: si algo se corta, lo ya pagado no se pierde.
@@ -163,8 +162,8 @@ def main() -> None:
         RESULTADOS / "respuestas.json",
         {
             "fecha": time.strftime("%Y-%m-%d"),
-            "modelo": config.modelo_claude,
-            "esfuerzo": config.esfuerzo_claude,
+            "generador": asistente.generador.nombre,
+            "modelo": asistente.generador.modelo,
             "embedder": asistente.embedder.nombre,
             "umbral": asistente.umbral,
             "resumen": resumen,

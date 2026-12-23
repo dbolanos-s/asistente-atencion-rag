@@ -8,7 +8,9 @@ import httpx2
 import pytest
 
 from app.busqueda import Encontrado
-from app.generador import Cita, ErrorGenerador, GeneradorClaude, GeneradorSimulado
+from app.config import Config
+from app.fabrica import crear_generador
+from app.generador import Cita, ErrorGenerador, GeneradorClaude, GeneradorExtractivo
 
 FRAGMENTOS = [
     Encontrado(7, 1, "tarifas", "Tarifas", "Misma ciudad", "Cuesta 2,50 USD hasta 2 kg.", 0.9),
@@ -119,8 +121,26 @@ def test_exige_clave_y_precio_conocido():
         GeneradorClaude("modelo-desconocido", "low", "clave")
 
 
-def test_el_simulado_copia_una_frase_literal_o_no_responde():
-    simulado = GeneradorSimulado()
-    borrador = simulado.redactar("¿Qué cuesta en la misma ciudad?", FRAGMENTOS)
+def test_el_extractivo_copia_una_frase_literal_o_no_responde():
+    extractivo = GeneradorExtractivo()
+    borrador = extractivo.redactar("¿Qué cuesta en la misma ciudad?", FRAGMENTOS)
     assert borrador.segmentos[0].citas[0].texto in FRAGMENTOS[0].texto
-    assert simulado.redactar("zzzz", FRAGMENTOS).sin_respaldo
+    assert extractivo.redactar("zzzz", FRAGMENTOS).sin_respaldo
+
+
+def test_la_api_de_pago_esta_desactivada_por_defecto(monkeypatch):
+    for variable in ("GENERADOR", "PERMITIR_API_DE_PAGO"):
+        monkeypatch.delenv(variable, raising=False)
+    # Con una clave presente, el arranque normal sigue siendo gratis.
+    config = Config(_env_file=None, database_url="x", anthropic_api_key="clave-falsa")
+    assert isinstance(crear_generador(config), GeneradorExtractivo)
+    # Y pedir Claude sin el segundo permiso no arranca.
+    with pytest.raises(ValueError, match="desactivado"):
+        crear_generador(config.model_copy(update={"generador": "claude"}))
+
+
+def test_las_pruebas_no_pueden_salir_a_la_red():
+    # El SDK envuelve el bloqueo de conftest.py como un error de conexión; se busca la causa original.
+    with pytest.raises(ErrorGenerador) as error:
+        GeneradorClaude("claude-opus-5-6", "low", "clave-falsa").redactar("¿Galápagos?", FRAGMENTOS)
+    assert "red real" in str(error.value.__cause__.__cause__)

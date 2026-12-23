@@ -3,7 +3,7 @@
 from app.asistente import Asistente
 from app.config import CARPETA_MODELO, Config
 from app.embeddings import Embedder, EmbedderE5, EmbedderHash
-from app.generador import Generador, GeneradorClaude, GeneradorSimulado
+from app.generador import Generador, GeneradorClaude, GeneradorExtractivo
 
 
 def crear_embedder(config: Config) -> Embedder:
@@ -12,10 +12,14 @@ def crear_embedder(config: Config) -> Embedder:
 
 def crear_generador(config: Config) -> Generador:
     if config.generador == "claude":
+        if not config.permitir_api_de_pago:
+            raise ValueError(
+                "GENERADOR=claude usa una API de pago y está desactivado. Usa GENERADOR=extractivo (gratis)."
+            )
         return GeneradorClaude(
             config.modelo_claude, config.esfuerzo_claude, config.anthropic_api_key.get_secret_value()
         )
-    return GeneradorSimulado()
+    return GeneradorExtractivo()
 
 
 def crear_asistente(config: Config) -> Asistente:
