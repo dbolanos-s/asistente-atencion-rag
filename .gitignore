@@ -22,3 +22,9 @@ dist/
 .idea/
 .DS_Store
 Thumbs.db
+
+# Modelo de embeddings descargado y archivos temporales
+backend/modelos/
+*.tsbuildinfo
+web/capturas-tmp/
+datos/evaluacion/resultados/revision-manual.csv

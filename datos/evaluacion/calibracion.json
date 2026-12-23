@@ -1,0 +1,98 @@
+[
+ {
+  "id": "C01",
+  "pregunta": "¿Cuánto cuesta el servicio exprés?",
+  "documento": "02-tiempos-de-entrega",
+  "seccion": "Entrega exprés"
+ },
+ {
+  "id": "C02",
+  "pregunta": "¿Qué pasa si dejo mi paquete muchos días en la agencia?",
+  "documento": "08-entrega-y-retiro",
+  "seccion": "Tiempo en custodia"
+ },
+ {
+  "id": "C03",
+  "pregunta": "¿Se puede mandar perfume?",
+  "documento": "04-embalaje",
+  "seccion": "Líquidos"
+ },
+ {
+  "id": "C04",
+  "pregunta": "Quiero corregir los datos de mi factura",
+  "documento": "10-pagos-y-facturacion",
+  "seccion": "Factura electrónica"
+ },
+ {
+  "id": "C05",
+  "pregunta": "¿Pasan a recoger los paquetes por mi casa?",
+  "documento": "11-agencias-y-horarios",
+  "seccion": "Recolección a domicilio"
+ },
+ {
+  "id": "C06",
+  "pregunta": "Escribí mal la dirección, ¿la puedo cambiar?",
+  "documento": "08-entrega-y-retiro",
+  "seccion": "Cambio de dirección"
+ },
+ {
+  "id": "C07",
+  "pregunta": "¿Qué necesito para sacar una cuenta de empresa?",
+  "documento": "12-cuentas-para-negocios",
+  "seccion": "Requisitos para abrir la cuenta"
+ },
+ {
+  "id": "C08",
+  "pregunta": "Quiero que borren mis datos",
+  "documento": "13-privacidad",
+  "seccion": "Pedir la eliminación de datos"
+ },
+ {
+  "id": "C09",
+  "pregunta": "¿En cuánto tiempo me pagan si perdieron mi paquete?",
+  "documento": "06-seguro-e-indemnizacion",
+  "seccion": "Plazo de pago de la indemnización"
+ },
+ {
+  "id": "C10",
+  "pregunta": "¿Puedo mandar plata en un sobre?",
+  "documento": "05-articulos-prohibidos",
+  "seccion": "Artículos prohibidos"
+ },
+ {
+  "id": "D01",
+  "pregunta": "¿Venden pasajes de bus?",
+  "documento": null,
+  "seccion": null
+ },
+ {
+  "id": "D02",
+  "pregunta": "¿Tienen programa de puntos o recompensas?",
+  "documento": null,
+  "seccion": null
+ },
+ {
+  "id": "D03",
+  "pregunta": "¿Puedo ver la cámara del camión en vivo?",
+  "documento": null,
+  "seccion": null
+ },
+ {
+  "id": "D04",
+  "pregunta": "¿Cómo cocino un seco de pollo?",
+  "documento": null,
+  "seccion": null
+ },
+ {
+  "id": "D05",
+  "pregunta": "¿Cuál es el capital social de la compañía?",
+  "documento": null,
+  "seccion": null
+ },
+ {
+  "id": "D06",
+  "pregunta": "¿Imprimen tarjetas de presentación?",
+  "documento": null,
+  "seccion": null
+ }
+]
