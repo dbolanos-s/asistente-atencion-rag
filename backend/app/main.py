@@ -132,11 +132,13 @@ def registrar_rutas(app: FastAPI) -> None:
         return _o_404(documentos.obtener(bd, documento_id), "documento")
 
     @app.post("/api/documentos", status_code=201)
-    def cargar_documento(archivo: UploadFile, bd: Bd, asistente: Asis):
+    def cargar_documento(archivo: UploadFile, bd: Bd, asistente: Asis, reemplazar: bool = False):
         nombre, _, extension = (archivo.filename or "").rpartition(".")
         nombre = re.sub(r"[^\w-]+", "-", nombre).strip("-").lower()[:80]
         if extension.lower() not in ("md", "txt") or not nombre:
             raise HTTPException(415, "Sube un archivo .md o .txt.")
+        if not reemplazar and documentos.existe(bd, nombre):
+            raise HTTPException(409, f"Ya hay un documento llamado «{nombre}».")
         datos = archivo.file.read(TAMANO_MAXIMO + 1)
         if len(datos) > TAMANO_MAXIMO:
             raise HTTPException(413, "El archivo pasa de 200 KB. Divídelo en varios.")
