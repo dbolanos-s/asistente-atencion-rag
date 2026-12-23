@@ -1,0 +1,383 @@
+[
+ {
+  "id": "R01",
+  "pregunta": "¿Cuánto cuesta mandar un paquete de 1 kg dentro de Guayaquil?",
+  "documento": "01-tarifas",
+  "seccion": "Tarifa por peso dentro de la misma ciudad",
+  "hechos": [
+   "2,50"
+  ],
+  "tipo": "directa"
+ },
+ {
+  "id": "R02",
+  "pregunta": "Quiero enviar 4 kilos de Guayaquil a Quito, ¿cuánto me sale?",
+  "documento": "01-tarifas",
+  "seccion": "Tarifa por peso entre ciudades",
+  "hechos": [
+   "6,90"
+  ],
+  "tipo": "directa"
+ },
+ {
+  "id": "R03",
+  "pregunta": "Mi caja pesa poco pero es enorme, ¿por qué me cobran más?",
+  "documento": "01-tarifas",
+  "seccion": "Peso volumétrico",
+  "hechos": [
+   "5000"
+  ],
+  "tipo": "directa"
+ },
+ {
+  "id": "R04",
+  "pregunta": "¿Cuál es el peso máximo para mandar algo a las islas?",
+  "documento": "01-tarifas",
+  "seccion": "Envíos a Galápagos",
+  "hechos": [
+   "20 kg"
+  ],
+  "tipo": "directa"
+ },
+ {
+  "id": "R05",
+  "pregunta": "¿En cuántos días llega un paquete de Cuenca a Manta?",
+  "documento": "02-tiempos-de-entrega",
+  "seccion": "Entrega estándar",
+  "hechos": [
+   "2 a 3"
+  ],
+  "tipo": "directa"
+ },
+ {
+  "id": "R06",
+  "pregunta": "Necesito que llegue hoy mismo, ¿se puede?",
+  "documento": "02-tiempos-de-entrega",
+  "seccion": "Entrega exprés",
+  "hechos": [
+   "10:00"
+  ],
+  "tipo": "directa"
+ },
+ {
+  "id": "R07",
+  "pregunta": "Dejé el paquete a las cinco de la tarde, ¿sale hoy?",
+  "documento": "02-tiempos-de-entrega",
+  "seccion": "Hora de corte",
+  "hechos": [
+   "16:00"
+  ],
+  "tipo": "directa"
+ },
+ {
+  "id": "R08",
+  "pregunta": "La carretera está cerrada por un derrumbe, ¿me devuelven lo que pagué?",
+  "documento": "02-tiempos-de-entrega",
+  "seccion": "Retrasos por clima o cierre de vías",
+  "hechos": [
+   "no se devuelve"
+  ],
+  "tipo": "directa"
+ },
+ {
+  "id": "R09",
+  "pregunta": "¿Dónde encuentro el código para rastrear mi envío?",
+  "documento": "03-rastreo",
+  "seccion": "Número de guía",
+  "hechos": [
+   "superior derecha"
+  ],
+  "tipo": "directa"
+ },
+ {
+  "id": "R10",
+  "pregunta": "¿Qué quiere decir que mi paquete está en custodia?",
+  "documento": "03-rastreo",
+  "seccion": "Estados del envío",
+  "hechos": [
+   "retir"
+  ],
+  "tipo": "directa"
+ },
+ {
+  "id": "R11",
+  "pregunta": "Mi rastreo lleva tres días sin moverse, ¿qué hago?",
+  "documento": "03-rastreo",
+  "seccion": "Cuando el estado no cambia",
+  "hechos": [
+   "48 horas"
+  ],
+  "tipo": "directa"
+ },
+ {
+  "id": "R12",
+  "pregunta": "¿Me pueden avisar al celular cuando entreguen?",
+  "documento": "03-rastreo",
+  "seccion": "Avisos por mensaje",
+  "hechos": [
+   "0,20"
+  ],
+  "tipo": "directa"
+ },
+ {
+  "id": "R13",
+  "pregunta": "¿De qué tamaño puede ser la caja como máximo?",
+  "documento": "04-embalaje",
+  "seccion": "Requisitos de la caja",
+  "hechos": [
+   "120 cm"
+  ],
+  "tipo": "directa"
+ },
+ {
+  "id": "R14",
+  "pregunta": "Voy a mandar una vajilla, ¿cómo la protejo?",
+  "documento": "04-embalaje",
+  "seccion": "Artículos frágiles",
+  "hechos": [
+   "5 cm"
+  ],
+  "tipo": "directa"
+ },
+ {
+  "id": "R15",
+  "pregunta": "¿Venden cajas en la agencia y a qué precio?",
+  "documento": "04-embalaje",
+  "seccion": "Venta de cajas",
+  "hechos": [
+   "0,80",
+   "2,10"
+  ],
+  "tipo": "directa"
+ },
+ {
+  "id": "R16",
+  "pregunta": "¿Puedo mandar un celular usado a Galápagos?",
+  "documento": "05-articulos-prohibidos",
+  "seccion": "Baterías de litio",
+  "hechos": [
+   "litio"
+  ],
+  "tipo": "directa"
+ },
+ {
+  "id": "R17",
+  "pregunta": "¿Aceptan insulina que debe mantenerse fría?",
+  "documento": "05-articulos-prohibidos",
+  "seccion": "Medicinas",
+  "hechos": [
+   "refrigeración"
+  ],
+  "tipo": "directa"
+ },
+ {
+  "id": "R18",
+  "pregunta": "¿Puedo enviarle encebollado a mi hermana en Quito?",
+  "documento": "05-articulos-prohibidos",
+  "seccion": "Alimentos",
+  "hechos": [
+   "preparados"
+  ],
+  "tipo": "directa"
+ },
+ {
+  "id": "R19",
+  "pregunta": "Si se pierde mi paquete y no compré seguro, ¿cuánto me reconocen?",
+  "documento": "06-seguro-e-indemnizacion",
+  "seccion": "Cobertura básica",
+  "hechos": [
+   "50 USD"
+  ],
+  "tipo": "directa"
+ },
+ {
+  "id": "R20",
+  "pregunta": "¿Cuánto vale asegurar una laptop de 800 dólares?",
+  "documento": "06-seguro-e-indemnizacion",
+  "seccion": "Seguro ampliado",
+  "hechos": [
+   "2 %"
+  ],
+  "tipo": "directa"
+ },
+ {
+  "id": "R21",
+  "pregunta": "Mi paquete llegó roto ayer, ¿hasta cuándo puedo quejarme?",
+  "documento": "07-reclamos",
+  "seccion": "Plazo para reclamar",
+  "hechos": [
+   "5 días"
+  ],
+  "tipo": "directa"
+ },
+ {
+  "id": "R22",
+  "pregunta": "¿Qué fotos tengo que mandar para el reclamo?",
+  "documento": "07-reclamos",
+  "seccion": "Documentos para un reclamo",
+  "hechos": [
+   "tres fotos"
+  ],
+  "tipo": "directa"
+ },
+ {
+  "id": "R23",
+  "pregunta": "No estaba en casa cuando vino el repartidor, ¿va a volver?",
+  "documento": "08-entrega-y-retiro",
+  "seccion": "Intentos de entrega",
+  "hechos": [
+   "dos intentos"
+  ],
+  "tipo": "directa"
+ },
+ {
+  "id": "R24",
+  "pregunta": "¿Mi primo puede retirar el paquete por mí?",
+  "documento": "08-entrega-y-retiro",
+  "seccion": "Quién puede retirar",
+  "hechos": [
+   "autorización"
+  ],
+  "tipo": "directa"
+ },
+ {
+  "id": "R25",
+  "pregunta": "Me arrepentí del envío, ¿me devuelven toda la plata?",
+  "documento": "09-devoluciones-y-cancelaciones",
+  "seccion": "Cancelar un envío",
+  "hechos": [
+   "Recibido"
+  ],
+  "tipo": "directa"
+ },
+ {
+  "id": "R26",
+  "pregunta": "Mi cliente no quiso recibir el producto, ¿quién paga el regreso?",
+  "documento": "09-devoluciones-y-cancelaciones",
+  "seccion": "Devolución por rechazo del destinatario",
+  "hechos": [
+   "70 %"
+  ],
+  "tipo": "directa"
+ },
+ {
+  "id": "R27",
+  "pregunta": "Vendo por Instagram, ¿ustedes pueden cobrarle al comprador cuando reciba?",
+  "documento": "10-pagos-y-facturacion",
+  "seccion": "Pago contra entrega",
+  "hechos": [
+   "3 %"
+  ],
+  "tipo": "directa"
+ },
+ {
+  "id": "R28",
+  "pregunta": "¿Atienden los sábados por la tarde?",
+  "documento": "11-agencias-y-horarios",
+  "seccion": "Horario de las agencias",
+  "hechos": [
+   "13:00"
+  ],
+  "tipo": "directa"
+ },
+ {
+  "id": "R29",
+  "pregunta": "Hago 150 envíos mensuales con mi negocio, ¿qué descuento me toca?",
+  "documento": "12-cuentas-para-negocios",
+  "seccion": "Descuentos por volumen",
+  "hechos": [
+   "12 %"
+  ],
+  "tipo": "directa"
+ },
+ {
+  "id": "R30",
+  "pregunta": "¿Por cuánto tiempo guardan mi dirección?",
+  "documento": "13-privacidad",
+  "seccion": "Tiempo de conservación",
+  "hechos": [
+   "2 años"
+  ],
+  "tipo": "directa"
+ },
+ {
+  "id": "S01",
+  "pregunta": "¿Hacen envíos a Colombia o Perú?",
+  "documento": null,
+  "seccion": null,
+  "hechos": [],
+  "tipo": "tema ausente"
+ },
+ {
+  "id": "S02",
+  "pregunta": "¿Tienen agencia en Loja?",
+  "documento": null,
+  "seccion": null,
+  "hechos": [],
+  "tipo": "dato ausente de un tema presente"
+ },
+ {
+  "id": "S03",
+  "pregunta": "¿Puedo pagar con criptomonedas o con PayPal?",
+  "documento": null,
+  "seccion": null,
+  "hechos": [],
+  "tipo": "dato ausente de un tema presente"
+ },
+ {
+  "id": "S04",
+  "pregunta": "¿Están contratando repartidores?",
+  "documento": null,
+  "seccion": null,
+  "hechos": [],
+  "tipo": "tema ausente"
+ },
+ {
+  "id": "S05",
+  "pregunta": "¿Puedo pedir que entreguen a una hora exacta, por ejemplo a las 15:00?",
+  "documento": null,
+  "seccion": null,
+  "hechos": [],
+  "tipo": "dato ausente de un tema presente"
+ },
+ {
+  "id": "S06",
+  "pregunta": "¿Hay descuento para estudiantes o adultos mayores?",
+  "documento": null,
+  "seccion": null,
+  "hechos": [],
+  "tipo": "dato ausente de un tema presente"
+ },
+ {
+  "id": "S07",
+  "pregunta": "¿Cuánto cuesta alquilar una bodega para guardar mercadería?",
+  "documento": null,
+  "seccion": null,
+  "hechos": [],
+  "tipo": "tema ausente"
+ },
+ {
+  "id": "S08",
+  "pregunta": "¿Hacen mudanzas de muebles?",
+  "documento": null,
+  "seccion": null,
+  "hechos": [],
+  "tipo": "tema ausente"
+ },
+ {
+  "id": "S09",
+  "pregunta": "¿Quién es el gerente de la empresa?",
+  "documento": null,
+  "seccion": null,
+  "hechos": [],
+  "tipo": "tema ausente"
+ },
+ {
+  "id": "S10",
+  "pregunta": "¿Compensan la huella de carbono de los envíos?",
+  "documento": null,
+  "seccion": null,
+  "hechos": [],
+  "tipo": "tema ausente"
+ }
+]
