@@ -1,0 +1,411 @@
+{
+ "fecha": "2026-12-22",
+ "embedder": "multilingual-e5-small-int8",
+ "metodos": {
+  "palabras": {
+   "en_1": 11,
+   "en_3": 17,
+   "en_5": 19
+  },
+  "semantica": {
+   "en_1": 20,
+   "en_3": 25,
+   "en_5": 27
+  },
+  "hibrida": {
+   "en_1": 17,
+   "en_3": 25,
+   "en_5": 25
+  }
+ },
+ "filtro_a": {
+  "umbral_calibrado": 0.801,
+  "umbral_en_codigo": 0.801,
+  "sin_respuesta_frenadas": 1,
+  "con_respuesta_frenadas_por_error": 0
+ },
+ "latencia": {
+  "p50_ms": 17.5,
+  "p95_ms": 24.5
+ },
+ "similitudes_calibracion": {
+  "C01": 0.8889,
+  "C02": 0.869,
+  "C03": 0.8105,
+  "C04": 0.8585,
+  "C05": 0.8451,
+  "C06": 0.8641,
+  "C07": 0.8749,
+  "C08": 0.8507,
+  "C09": 0.8645,
+  "C10": 0.8158,
+  "D01": 0.8141,
+  "D02": 0.8277,
+  "D03": 0.7835,
+  "D04": 0.7992,
+  "D05": 0.7844,
+  "D06": 0.8168
+ },
+ "detalle": [
+  {
+   "id": "R01",
+   "pregunta": "¿Cuánto cuesta mandar un paquete de 1 kg dentro de Guayaquil?",
+   "similitud": 0.8762,
+   "esperada": "01-tarifas › Tarifa por peso dentro de la misma ciudad",
+   "semantica": 1,
+   "palabras": 1,
+   "hibrida": 1,
+   "primera": "01-tarifas › Tarifa por peso dentro de la misma ciudad"
+  },
+  {
+   "id": "R02",
+   "pregunta": "Quiero enviar 4 kilos de Guayaquil a Quito, ¿cuánto me sale?",
+   "similitud": 0.8657,
+   "esperada": "01-tarifas › Tarifa por peso entre ciudades",
+   "semantica": 2,
+   "palabras": 1,
+   "hibrida": 1,
+   "primera": "01-tarifas › Tarifa por peso dentro de la misma ciudad"
+  },
+  {
+   "id": "R03",
+   "pregunta": "Mi caja pesa poco pero es enorme, ¿por qué me cobran más?",
+   "similitud": 0.8606,
+   "esperada": "01-tarifas › Peso volumétrico",
+   "semantica": 3,
+   "palabras": 1,
+   "hibrida": 1,
+   "primera": "04-embalaje › Venta de cajas"
+  },
+  {
+   "id": "R04",
+   "pregunta": "¿Cuál es el peso máximo para mandar algo a las islas?",
+   "similitud": 0.85,
+   "esperada": "01-tarifas › Envíos a Galápagos",
+   "semantica": 2,
+   "palabras": 2,
+   "hibrida": 1,
+   "primera": "01-tarifas › Tarifa por peso entre ciudades"
+  },
+  {
+   "id": "R05",
+   "pregunta": "¿En cuántos días llega un paquete de Cuenca a Manta?",
+   "similitud": 0.8433,
+   "esperada": "02-tiempos-de-entrega › Entrega estándar",
+   "semantica": 4,
+   "palabras": 1,
+   "hibrida": 2,
+   "primera": "02-tiempos-de-entrega › Entrega exprés"
+  },
+  {
+   "id": "R06",
+   "pregunta": "Necesito que llegue hoy mismo, ¿se puede?",
+   "similitud": 0.8377,
+   "esperada": "02-tiempos-de-entrega › Entrega exprés",
+   "semantica": 4,
+   "palabras": 2,
+   "hibrida": 1,
+   "primera": "03-rastreo › Cuando el estado no cambia"
+  },
+  {
+   "id": "R07",
+   "pregunta": "Dejé el paquete a las cinco de la tarde, ¿sale hoy?",
+   "similitud": 0.8648,
+   "esperada": "02-tiempos-de-entrega › Hora de corte",
+   "semantica": 1,
+   "palabras": null,
+   "hibrida": 1,
+   "primera": "02-tiempos-de-entrega › Hora de corte"
+  },
+  {
+   "id": "R08",
+   "pregunta": "La carretera está cerrada por un derrumbe, ¿me devuelven lo que pagué?",
+   "similitud": 0.8605,
+   "esperada": "02-tiempos-de-entrega › Retrasos por clima o cierre de vías",
+   "semantica": 1,
+   "palabras": 1,
+   "hibrida": 1,
+   "primera": "02-tiempos-de-entrega › Retrasos por clima o cierre de vías"
+  },
+  {
+   "id": "R09",
+   "pregunta": "¿Dónde encuentro el código para rastrear mi envío?",
+   "similitud": 0.8603,
+   "esperada": "03-rastreo › Número de guía",
+   "semantica": 1,
+   "palabras": null,
+   "hibrida": null,
+   "primera": "03-rastreo › Número de guía"
+  },
+  {
+   "id": "R10",
+   "pregunta": "¿Qué quiere decir que mi paquete está en custodia?",
+   "similitud": 0.8896,
+   "esperada": "03-rastreo › Estados del envío",
+   "semantica": 1,
+   "palabras": 2,
+   "hibrida": 1,
+   "primera": "03-rastreo › Estados del envío"
+  },
+  {
+   "id": "R11",
+   "pregunta": "Mi rastreo lleva tres días sin moverse, ¿qué hago?",
+   "similitud": 0.8629,
+   "esperada": "03-rastreo › Cuando el estado no cambia",
+   "semantica": 1,
+   "palabras": null,
+   "hibrida": 2,
+   "primera": "03-rastreo › Cuando el estado no cambia"
+  },
+  {
+   "id": "R12",
+   "pregunta": "¿Me pueden avisar al celular cuando entreguen?",
+   "similitud": 0.8448,
+   "esperada": "03-rastreo › Avisos por mensaje",
+   "semantica": 1,
+   "palabras": 1,
+   "hibrida": 1,
+   "primera": "03-rastreo › Avisos por mensaje"
+  },
+  {
+   "id": "R13",
+   "pregunta": "¿De qué tamaño puede ser la caja como máximo?",
+   "similitud": 0.8768,
+   "esperada": "04-embalaje › Requisitos de la caja",
+   "semantica": 1,
+   "palabras": 1,
+   "hibrida": 1,
+   "primera": "04-embalaje › Requisitos de la caja"
+  },
+  {
+   "id": "R14",
+   "pregunta": "Voy a mandar una vajilla, ¿cómo la protejo?",
+   "similitud": 0.8319,
+   "esperada": "04-embalaje › Artículos frágiles",
+   "semantica": null,
+   "palabras": null,
+   "hibrida": null,
+   "primera": "13-privacidad › Datos que se guardan"
+  },
+  {
+   "id": "R15",
+   "pregunta": "¿Venden cajas en la agencia y a qué precio?",
+   "similitud": 0.8973,
+   "esperada": "04-embalaje › Venta de cajas",
+   "semantica": 1,
+   "palabras": 1,
+   "hibrida": 1,
+   "primera": "04-embalaje › Venta de cajas"
+  },
+  {
+   "id": "R16",
+   "pregunta": "¿Puedo mandar un celular usado a Galápagos?",
+   "similitud": 0.866,
+   "esperada": "05-articulos-prohibidos › Baterías de litio",
+   "semantica": 1,
+   "palabras": 2,
+   "hibrida": 2,
+   "primera": "05-articulos-prohibidos › Baterías de litio"
+  },
+  {
+   "id": "R17",
+   "pregunta": "¿Aceptan insulina que debe mantenerse fría?",
+   "similitud": 0.8527,
+   "esperada": "05-articulos-prohibidos › Medicinas",
+   "semantica": 1,
+   "palabras": null,
+   "hibrida": 3,
+   "primera": "05-articulos-prohibidos › Medicinas"
+  },
+  {
+   "id": "R18",
+   "pregunta": "¿Puedo enviarle encebollado a mi hermana en Quito?",
+   "similitud": 0.8344,
+   "esperada": "05-articulos-prohibidos › Alimentos",
+   "semantica": null,
+   "palabras": null,
+   "hibrida": null,
+   "primera": "02-tiempos-de-entrega › Entrega exprés"
+  },
+  {
+   "id": "R19",
+   "pregunta": "Si se pierde mi paquete y no compré seguro, ¿cuánto me reconocen?",
+   "similitud": 0.8401,
+   "esperada": "06-seguro-e-indemnizacion › Cobertura básica",
+   "semantica": 1,
+   "palabras": null,
+   "hibrida": null,
+   "primera": "06-seguro-e-indemnizacion › Cobertura básica"
+  },
+  {
+   "id": "R20",
+   "pregunta": "¿Cuánto vale asegurar una laptop de 800 dólares?",
+   "similitud": 0.8389,
+   "esperada": "06-seguro-e-indemnizacion › Seguro ampliado",
+   "semantica": 1,
+   "palabras": null,
+   "hibrida": 1,
+   "primera": "06-seguro-e-indemnizacion › Seguro ampliado"
+  },
+  {
+   "id": "R21",
+   "pregunta": "Mi paquete llegó roto ayer, ¿hasta cuándo puedo quejarme?",
+   "similitud": 0.8468,
+   "esperada": "07-reclamos › Plazo para reclamar",
+   "semantica": null,
+   "palabras": null,
+   "hibrida": null,
+   "primera": "08-entrega-y-retiro › Quién puede retirar"
+  },
+  {
+   "id": "R22",
+   "pregunta": "¿Qué fotos tengo que mandar para el reclamo?",
+   "similitud": 0.881,
+   "esperada": "07-reclamos › Documentos para un reclamo",
+   "semantica": 1,
+   "palabras": 2,
+   "hibrida": 1,
+   "primera": "07-reclamos › Documentos para un reclamo"
+  },
+  {
+   "id": "R23",
+   "pregunta": "No estaba en casa cuando vino el repartidor, ¿va a volver?",
+   "similitud": 0.8382,
+   "esperada": "08-entrega-y-retiro › Intentos de entrega",
+   "semantica": 1,
+   "palabras": 5,
+   "hibrida": 3,
+   "primera": "08-entrega-y-retiro › Intentos de entrega"
+  },
+  {
+   "id": "R24",
+   "pregunta": "¿Mi primo puede retirar el paquete por mí?",
+   "similitud": 0.8746,
+   "esperada": "08-entrega-y-retiro › Quién puede retirar",
+   "semantica": 1,
+   "palabras": 1,
+   "hibrida": 1,
+   "primera": "08-entrega-y-retiro › Quién puede retirar"
+  },
+  {
+   "id": "R25",
+   "pregunta": "Me arrepentí del envío, ¿me devuelven toda la plata?",
+   "similitud": 0.8544,
+   "esperada": "09-devoluciones-y-cancelaciones › Cancelar un envío",
+   "semantica": 1,
+   "palabras": 1,
+   "hibrida": 1,
+   "primera": "09-devoluciones-y-cancelaciones › Cancelar un envío"
+  },
+  {
+   "id": "R26",
+   "pregunta": "Mi cliente no quiso recibir el producto, ¿quién paga el regreso?",
+   "similitud": 0.8578,
+   "esperada": "09-devoluciones-y-cancelaciones › Devolución por rechazo del destinatario",
+   "semantica": 3,
+   "palabras": null,
+   "hibrida": 3,
+   "primera": "07-reclamos › Tiempo de respuesta"
+  },
+  {
+   "id": "R27",
+   "pregunta": "Vendo por Instagram, ¿ustedes pueden cobrarle al comprador cuando reciba?",
+   "similitud": 0.8221,
+   "esperada": "10-pagos-y-facturacion › Pago contra entrega",
+   "semantica": 2,
+   "palabras": 4,
+   "hibrida": 2,
+   "primera": "08-entrega-y-retiro › Cambio de dirección"
+  },
+  {
+   "id": "R28",
+   "pregunta": "¿Atienden los sábados por la tarde?",
+   "similitud": 0.8632,
+   "esperada": "11-agencias-y-horarios › Horario de las agencias",
+   "semantica": 1,
+   "palabras": 2,
+   "hibrida": 1,
+   "primera": "11-agencias-y-horarios › Horario de las agencias"
+  },
+  {
+   "id": "R29",
+   "pregunta": "Hago 150 envíos mensuales con mi negocio, ¿qué descuento me toca?",
+   "similitud": 0.8818,
+   "esperada": "12-cuentas-para-negocios › Descuentos por volumen",
+   "semantica": 1,
+   "palabras": 1,
+   "hibrida": 1,
+   "primera": "12-cuentas-para-negocios › Descuentos por volumen"
+  },
+  {
+   "id": "R30",
+   "pregunta": "¿Por cuánto tiempo guardan mi dirección?",
+   "similitud": 0.862,
+   "esperada": "13-privacidad › Tiempo de conservación",
+   "semantica": 1,
+   "palabras": null,
+   "hibrida": 2,
+   "primera": "13-privacidad › Tiempo de conservación"
+  },
+  {
+   "id": "S01",
+   "pregunta": "¿Hacen envíos a Colombia o Perú?",
+   "similitud": 0.8499,
+   "primera": "01-tarifas › Envíos a Galápagos"
+  },
+  {
+   "id": "S02",
+   "pregunta": "¿Tienen agencia en Loja?",
+   "similitud": 0.854,
+   "primera": "11-agencias-y-horarios › Horario de las agencias"
+  },
+  {
+   "id": "S03",
+   "pregunta": "¿Puedo pagar con criptomonedas o con PayPal?",
+   "similitud": 0.8609,
+   "primera": "10-pagos-y-facturacion › Medios de pago"
+  },
+  {
+   "id": "S04",
+   "pregunta": "¿Están contratando repartidores?",
+   "similitud": 0.8494,
+   "primera": "08-entrega-y-retiro › Intentos de entrega"
+  },
+  {
+   "id": "S05",
+   "pregunta": "¿Puedo pedir que entreguen a una hora exacta, por ejemplo a las 15:00?",
+   "similitud": 0.852,
+   "primera": "02-tiempos-de-entrega › Hora de corte"
+  },
+  {
+   "id": "S06",
+   "pregunta": "¿Hay descuento para estudiantes o adultos mayores?",
+   "similitud": 0.8388,
+   "primera": "12-cuentas-para-negocios › Descuentos por volumen"
+  },
+  {
+   "id": "S07",
+   "pregunta": "¿Cuánto cuesta alquilar una bodega para guardar mercadería?",
+   "similitud": 0.8167,
+   "primera": "04-embalaje › Venta de cajas"
+  },
+  {
+   "id": "S08",
+   "pregunta": "¿Hacen mudanzas de muebles?",
+   "similitud": 0.8024,
+   "primera": "08-entrega-y-retiro › Cambio de dirección"
+  },
+  {
+   "id": "S09",
+   "pregunta": "¿Quién es el gerente de la empresa?",
+   "similitud": 0.786,
+   "primera": "11-agencias-y-horarios › Canales de atención"
+  },
+  {
+   "id": "S10",
+   "pregunta": "¿Compensan la huella de carbono de los envíos?",
+   "similitud": 0.8363,
+   "primera": "01-tarifas › Tarifa por peso entre ciudades"
+  }
+ ]
+}

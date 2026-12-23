@@ -31,20 +31,21 @@ class EmbedderE5:
     """multilingual-e5-small cuantizado a int8, ejecutado en la CPU con ONNX Runtime."""
 
     nombre = "multilingual-e5-small-int8"
-    umbral = 0.80
-    umbral_hueco = 0.90
+    umbral = 0.801  # elegido con datos/evaluacion/calibracion.json, no con las preguntas de prueba
+    umbral_hueco = 0.86  # agrupa «¿envían a Perú?» con «¿envían a Colombia?», no con «¿aceptan PayPal?»
 
     def __init__(self, carpeta: Path):
         import onnxruntime as ort
-        from tokenizers import Tokenizer
+        from tokenizers import Padding, Tokenizer, Truncation
 
         if not (carpeta / "model_quantized.onnx").exists():
             raise FileNotFoundError(
                 "Falta el modelo de embeddings (unos 135 MB). Ejecuta: uv run python -m app.descargar_modelo"
             )
-        self._tokenizer = Tokenizer.from_file(str(carpeta / "tokenizer.json"))
-        self._tokenizer.enable_truncation(max_length=512)
-        self._tokenizer.enable_padding(pad_id=1, pad_token="<pad>")
+        tokenizer = Tokenizer.from_file(carpeta / "tokenizer.json")
+        tokenizer.truncation = Truncation(max_length=512)
+        tokenizer.padding = Padding(pad_id=1, pad_token="<pad>")
+        self._tokenizer = tokenizer.compile()
         opciones = ort.SessionOptions()
         opciones.intra_op_num_threads = 2
         self._sesion = ort.InferenceSession(

@@ -8,8 +8,8 @@ export type Turno = { clave: number; pregunta: string; respuesta?: Respuesta; er
 
 const EJEMPLOS = [
   "¿Cuánto cuesta un envío a Galápagos?",
-  "Mi rastreo lleva tres días sin moverse, ¿qué hago?",
-  "¿Puedo mandar un celular por avión?",
+  "¿Hasta cuándo se puede cancelar un envío?",
+  "¿Cuánto tarda la entrega estándar?",
   "¿Hacen envíos a Colombia?",
 ];
 
@@ -24,7 +24,7 @@ export function Chat({ turnos, setTurnos }: Props) {
 
   useEffect(() => {
     ultimo.current?.scrollIntoView?.({ block: "start" });
-  }, [turnos.length]);
+  }, [turnos.length, ocupado]);
 
   async function preguntar(pregunta: string) {
     pregunta = pregunta.trim();
@@ -58,21 +58,25 @@ export function Chat({ turnos, setTurnos }: Props) {
     <div className="chat">
       {turnos.length === 0 ? (
         <section className="bienvenida">
-          <h1>Pregunta por tu envío y mira dónde está escrita la respuesta</h1>
-          <p>
-            Cada frase abre el párrafo del documento que la respalda. Si no está escrito, no lo inventamos: tu pregunta
-            pasa a una persona.
-          </p>
-          <h2>Prueba con una de estas</h2>
-          <ul className="ejemplos">
-            {EJEMPLOS.map((ejemplo) => (
-              <li key={ejemplo}>
-                <button type="button" onClick={() => void preguntar(ejemplo)}>
-                  {ejemplo}
-                </button>
-              </li>
-            ))}
-          </ul>
+          <div>
+            <h1>Pregunta por tu envío y mira dónde está escrita la respuesta</h1>
+            <p>
+              Cada frase abre el párrafo del documento que la respalda. Si no está escrito, no lo inventamos: tu
+              pregunta pasa a una persona.
+            </p>
+          </div>
+          <div>
+            <h2>Prueba con una de estas</h2>
+            <ul className="ejemplos">
+              {EJEMPLOS.map((ejemplo) => (
+                <li key={ejemplo}>
+                  <button type="button" onClick={() => void preguntar(ejemplo)}>
+                    {ejemplo}
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </div>
         </section>
       ) : (
         <>
@@ -136,10 +140,7 @@ function ContenidoTurno({ turno }: { turno: Turno }) {
         <p>
           <strong>No tengo respaldo para contestar esto, así que lo pasé a una persona.</strong>
         </p>
-        <p>
-          Guarda el código {codigoTicket(turno.respuesta.ticket_id ?? 0)}. El equipo responde en un máximo de 1 día
-          hábil.
-        </p>
+        <p>Guarda ese código. El equipo responde en un máximo de 1 día hábil.</p>
         <p className="derivada-motivo">Motivo: {textoMotivo(turno.respuesta.motivo ?? "")}.</p>
       </div>
     </div>

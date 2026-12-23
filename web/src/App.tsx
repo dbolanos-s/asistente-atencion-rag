@@ -36,21 +36,23 @@ export function App() {
       <a className="saltar" href="#contenido">
         Saltar al contenido
       </a>
-      <header className="cabecera">
-        <p className="marca">Envíos Manglar</p>
-        <nav aria-label="Principal">
-          {PAGINAS.map((p) => (
-            <NavLink key={p.ruta} to={p.ruta} end>
-              {p.nombre}
-            </NavLink>
-          ))}
-        </nav>
+      <header>
+        <div className="cabecera">
+          <p className="marca">Envíos Manglar</p>
+          <nav aria-label="Principal">
+            {PAGINAS.map((p) => (
+              <NavLink key={p.ruta} to={p.ruta} end>
+                {p.nombre}
+              </NavLink>
+            ))}
+          </nav>
+        </div>
+        {estado?.generador === "simulado" && (
+          <p className="franja-simulado">
+            <strong>Modo simulado.</strong> Las respuestas son frases copiadas de los documentos; no las redacta Claude.
+          </p>
+        )}
       </header>
-      {estado?.generador === "simulado" && (
-        <p className="franja-simulado">
-          <strong>Modo simulado.</strong> Las respuestas son frases copiadas de los documentos; no las redacta Claude.
-        </p>
-      )}
       <main id="contenido" ref={principal} tabIndex={-1}>
         <Routes>
           <Route path="/" element={<Chat turnos={turnos} setTurnos={setTurnos} />} />

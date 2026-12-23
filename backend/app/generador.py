@@ -153,18 +153,19 @@ def _palabras(texto: str) -> set[str]:
 
 
 class GeneradorSimulado:
+    """Copia la frase que comparte más palabras con la pregunta, si comparte más de la mitad."""
+
     nombre = "simulado"
     modelo = None
 
     def redactar(self, pregunta: str, fragmentos: list[Encontrado]) -> Borrador:
         buscadas = _palabras(pregunta)
-        mejor: tuple[int, int, str] | None = None
-        for posicion, fragmento in enumerate(fragmentos[:2]):
-            for frase in re.split(r"(?<=[.!?])\s+", fragmento.texto):
-                comunes = len(buscadas & _palabras(frase))
-                if comunes and (mejor is None or comunes > mejor[0]):
-                    mejor = (comunes, posicion, frase)
-        if mejor is None:
+        candidatas = [
+            (len(buscadas & _palabras(f"{fragmento.seccion} {frase}")), -posicion, frase)
+            for posicion, fragmento in enumerate(fragmentos)
+            for frase in re.split(r"(?<=[.!?])\s+", fragmento.texto)
+        ]
+        comunes, posicion, frase = max(candidatas, key=lambda c: c[:2], default=(0, 0, ""))
+        if comunes <= len(buscadas) / 2:
             return Borrador([Segmento(MARCA_SIN_RESPALDO)])
-        _, posicion, frase = mejor
-        return Borrador([Segmento(frase, [Cita(posicion, frase)])])
+        return Borrador([Segmento(frase, [Cita(-posicion, frase)])])

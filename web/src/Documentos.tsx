@@ -45,7 +45,11 @@ export function Documentos() {
     <section className="pagina">
       <h1>Documentos</h1>
       <p className="entradilla">El asistente solo puede contestar con lo que está publicado aquí.</p>
-      {error && <p className="aviso-error" role="alert">{error}</p>}
+      {error && (
+        <p className="aviso-error" role="alert">
+          {error}
+        </p>
+      )}
 
       <div className="carga">
         <label className="boton">
@@ -131,7 +135,9 @@ function FichaDocumento({ documento, alPublicar, alEliminar }: PropsFicha) {
       <div className="documento-fila">
         <h2>{documento.titulo}</h2>
         <p>
-          {enRevision ? "En revisión" : `${documento.fragmentos} ${documento.fragmentos === 1 ? "sección" : "secciones"}`}
+          {enRevision
+            ? "En revisión"
+            : `${documento.fragmentos} ${documento.fragmentos === 1 ? "sección" : "secciones"}`}
         </p>
         <div className="acciones">
           <button type="button" className="enlace" aria-expanded={contenido !== null} onClick={() => void alternar()}>

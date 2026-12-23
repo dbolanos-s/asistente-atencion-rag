@@ -15,9 +15,13 @@ export function Huecos() {
       <h1>Huecos de la documentación</h1>
       <p className="entradilla">
         Preguntas parecidas que ningún documento contesta. Escribe lo que falta y vuelve a probarlas: el hueco se cierra
-        solo si ahora tienen respuesta con respaldo.
+        únicamente si ahora tienen respuesta con respaldo.
       </p>
-      {error && <p className="aviso-error" role="alert">{error}</p>}
+      {error && (
+        <p className="aviso-error" role="alert">
+          {error}
+        </p>
+      )}
       <div role="status">
         {cubiertos.length > 0 && (
           <div className="cubiertos">

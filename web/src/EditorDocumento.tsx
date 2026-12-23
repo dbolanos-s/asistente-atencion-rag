@@ -44,7 +44,11 @@ export function EditorDocumento({ seccionInicial = "", alGuardar }: Props) {
         Texto aprobado por la empresa
         <textarea required rows={5} value={texto} onChange={(e) => setTexto(e.target.value)} />
       </label>
-      {error && <p className="aviso-error" role="alert">{error}</p>}
+      {error && (
+        <p className="aviso-error" role="alert">
+          {error}
+        </p>
+      )}
       <button type="submit" className="boton" disabled={guardando}>
         {guardando ? "Guardando" : "Guardar documento"}
       </button>

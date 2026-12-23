@@ -269,17 +269,17 @@ label > :is(input, textarea, select) {
 
 .bienvenida {
   flex: 1;
-  padding: clamp(2rem, 7vh, 5rem) 0 2rem;
+  padding: clamp(1.5rem, 5vh, 4rem) 0 1.5rem;
 }
 
 .bienvenida h1 {
   max-width: 19ch;
-  font-size: clamp(2.125rem, 1.4rem + 3.2vw, 4rem);
+  font-size: clamp(2rem, 1.4rem + 2.4vw, 3.25rem);
 }
 
-.bienvenida > p {
+.bienvenida p {
   max-width: 34rem;
-  margin: 1.25rem 0 2.5rem;
+  margin: 1rem 0 1.5rem;
   font-size: 1.1875rem;
 }
 
@@ -294,7 +294,8 @@ label > :is(input, textarea, select) {
 
 .ejemplos button {
   width: 100%;
-  padding: 0.75rem 0;
+  min-height: 2.75rem;
+  padding: 0.5rem 0;
   border: 0;
   background: none;
   color: var(--manglar-vivo);
@@ -315,6 +316,11 @@ label > :is(input, textarea, select) {
 .turnos > li {
   padding-bottom: 2.5rem;
   scroll-margin-top: 1.5rem;
+}
+
+/* Deja sitio para que la última pregunta suba hasta el borde superior. */
+.turnos > li:last-child {
+  min-height: 55vh;
 }
 
 .pregunta {
@@ -341,11 +347,8 @@ label > :is(input, textarea, select) {
 }
 
 .frase {
-  display: inline;
-  padding: 0.1em 0;
-  border: 0;
-  background: none;
-  text-align: left;
+  padding: 0.12em 0;
+  cursor: pointer;
   text-decoration: underline;
   text-decoration-color: #c9a50a;
   text-decoration-thickness: 2px;
@@ -424,6 +427,29 @@ mark {
   font-size: 1.375rem;
   font-weight: 700;
   font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+@media (max-width: 30rem) {
+  .cabecera a {
+    padding-inline: 0.5rem;
+    font-size: 1rem;
+  }
+
+  .cabecera nav {
+    margin: 0 -0.5rem;
+  }
+
+  .derivada {
+    grid-template-columns: 1fr;
+  }
+
+  .derivada-codigo {
+    place-items: start;
+    padding-bottom: 0.75rem;
+    border-right: 0;
+    border-bottom: 2px dashed var(--raiz);
+  }
 }
 
 .derivada > div {
@@ -463,6 +489,18 @@ mark {
 }
 
 @media (min-width: 60rem) {
+  .bienvenida {
+    display: grid;
+    grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+    gap: 4rem;
+    align-content: center;
+    align-items: end;
+  }
+
+  .bienvenida p {
+    margin-bottom: 0;
+  }
+
   .respuesta {
     grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
     gap: 3rem;

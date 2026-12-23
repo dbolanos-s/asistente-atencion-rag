@@ -14,15 +14,22 @@ export function RespuestaConEvidencia({ frases }: { frases: Frase[] }) {
         <p>
           {frases.map((f, i) => (
             <span key={i}>
-              <button
-                type="button"
+              {/* Un <button> no puede partirse entre líneas como el texto; un span con rol sí. */}
+              <span
+                role="button"
+                tabIndex={0}
                 className="frase"
                 aria-pressed={i === activa}
                 aria-controls={id}
                 onClick={() => setActiva(i)}
+                onKeyDown={(e) => {
+                  if (e.key !== "Enter" && e.key !== " ") return;
+                  e.preventDefault();
+                  setActiva(i);
+                }}
               >
                 {f.texto}
-              </button>{" "}
+              </span>{" "}
             </span>
           ))}
         </p>

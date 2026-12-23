@@ -84,6 +84,34 @@ def test_un_error_de_red_se_convierte_en_error_propio():
         generador.redactar("¿Cuánto?", FRAGMENTOS)
 
 
+def test_el_sdk_real_acepta_la_peticion_y_entiende_la_respuesta():
+    """Usa el SDK de verdad con la red reemplazada: detecta un nombre de parámetro o de campo equivocado."""
+    recibido = {}
+
+    def servidor(peticion):
+        recibido.update(json.loads(peticion.content), ruta=peticion.url.path)
+        cita = {
+            "type": "char_location", "cited_text": "Cuesta 9,80 USD.", "document_index": 1,
+            "document_title": "x", "start_char_index": 0, "end_char_index": 16,
+        }  # fmt: skip
+        cuerpo = {
+            "id": "msg_1", "type": "message", "role": "assistant", "model": "claude-opus-5-6",
+            "content": [{"type": "text", "text": "Cuesta 9,80 USD.", "citations": [cita]}],
+            "stop_reason": "end_turn", "stop_sequence": None,
+            "usage": {"input_tokens": 500, "output_tokens": 50},
+        }  # fmt: skip
+        return httpx2.Response(200, json=cuerpo)
+
+    http = anthropic.DefaultHttpxClient(transport=httpx2.MockTransport(servidor))
+    cliente = anthropic.Anthropic(api_key="clave-falsa", http_client=http)
+    borrador = GeneradorClaude("claude-opus-5-6", "low", "", cliente).redactar("¿Galápagos?", FRAGMENTOS)
+
+    assert recibido["ruta"] == "/v1/messages"
+    assert recibido["output_config"] == {"effort": "low"}
+    assert borrador.segmentos[0].citas == [Cita(1, "Cuesta 9,80 USD.")]
+    assert borrador.costo_usd == pytest.approx(0.003)
+
+
 def test_exige_clave_y_precio_conocido():
     with pytest.raises(ValueError, match="ANTHROPIC_API_KEY"):
         GeneradorClaude("claude-opus-5-6", "low", "")
@@ -93,6 +121,6 @@ def test_exige_clave_y_precio_conocido():
 
 def test_el_simulado_copia_una_frase_literal_o_no_responde():
     simulado = GeneradorSimulado()
-    borrador = simulado.redactar("¿Cuánto cuesta?", FRAGMENTOS)
+    borrador = simulado.redactar("¿Qué cuesta en la misma ciudad?", FRAGMENTOS)
     assert borrador.segmentos[0].citas[0].texto in FRAGMENTOS[0].texto
     assert simulado.redactar("zzzz", FRAGMENTOS).sin_respaldo
