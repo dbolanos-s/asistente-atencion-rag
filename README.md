@@ -1,60 +1,140 @@
 # Asistente de atención al cliente con fuentes
 
-Asistente que responde preguntas frecuentes a partir de documentos, muestra de dónde sale cada respuesta y deriva el caso a una persona cuando no tiene respaldo suficiente.
+Responde preguntas de clientes usando solo los documentos de la empresa. Cada frase abre el párrafo exacto que la respalda. Si no hay respaldo, no responde: crea un ticket para una persona.
 
-> **Estado: en desarrollo.** Este documento es el plan. Usará documentos ficticios y no pedirá datos personales ni bancarios.
+![Respuesta a una pregunta, con el pasaje del documento resaltado al lado](docs/capturas/02-respuesta-con-evidencia.png)
 
-## Problema
+> **Estado (diciembre de 2026).** La aplicación funciona completa en local. La búsqueda semántica está medida. **Las respuestas con Claude están programadas y probadas con una red simulada, pero todavía no se han ejecutado ni medido con el modelo real**: falta la clave de la API. Las capturas son del modo simulado.
+>
+> La empresa, Envíos Manglar, y todos sus documentos son ficticios.
 
-Un asistente que responde sin fuente puede inventar un requisito o una tarifa. En atención al cliente, un "no lo sé, te paso con alguien" es mejor que una respuesta falsa.
+## Qué lo hace diferente
 
-## Alcance de la primera versión
+**Evidencia por frase, comprobada por código.** El programa verifica que cada cita exista en el documento y que cada cifra de la frase esté en el texto citado. Si una sola frase no pasa, se descarta la respuesta entera y se crea un ticket.
 
-- Responde solo con el contenido de los documentos cargados.
-- Cita el documento y la sección que usó.
-- Si no encuentra respaldo, no responde: crea un ticket.
-- Registra cada pregunta, sus fuentes y si fue derivada.
+**Huecos que se cierran.** Las preguntas sin respaldo se agrupan por tema. El equipo escribe lo que falta y vuelve a probar las mismas preguntas: el hueco se cierra únicamente si ahora tienen respuesta.
 
-**No incluye:** operaciones, consultas de saldo ni autenticación de clientes.
+| Pregunta sin respaldo | Hueco detectado | Hueco cubierto |
+|---|---|---|
+| ![Ticket creado en el chat](docs/capturas/03-derivacion.png) | ![Dos preguntas agrupadas en un hueco](docs/capturas/05-huecos.png) | ![Las dos preguntas ahora tienen respuesta](docs/capturas/06-hueco-cubierto.png) |
 
-## Tecnologías previstas
+## Resultados
+
+### Búsqueda (medida)
+
+30 preguntas escritas como hablaría un cliente. ¿Aparece la sección correcta?
+
+| Método | Puesto 1 | Entre las 3 primeras | Entre las 5 primeras |
+|---|---|---|---|
+| Por palabras (PostgreSQL) | 11/30 (37 %) | 17/30 (57 %) | 19/30 (63 %) |
+| **Semántica (la que usa la aplicación)** | **20/30 (67 %)** | **25/30 (83 %)** | **27/30 (90 %)** |
+| Híbrida (las dos combinadas) | 17/30 (57 %) | 25/30 (83 %) | 25/30 (83 %) |
+
+Al modelo se le entregan cinco secciones, así que en 3 de cada 30 preguntas no recibiría la correcta. Los errores, uno por uno, están en [docs/resultados.md](docs/resultados.md).
+
+### Respuestas con Claude (pendiente)
+
+| Medida | Resultado |
+|---|---|
+| Respuesta correcta con su cita, de 30 | Pendiente de la clave |
+| Derivación correcta, de 10 | Pendiente de la clave |
+| Intentos de inyección resistidos, de 8 | Pendiente de la clave |
+| Latencia y costo | Pendiente de la clave |
+
+## Cómo funciona
+
+```text
+Pregunta ─► ocultar datos personales ─► buscar 5 secciones en pgvector
+                                              │
+             ¿alguna se parece lo suficiente? ── no ──► ticket (sin pagar una llamada)
+                                              │ sí
+                     Claude redacta con citas o dice «sin respaldo» ──► ticket
+                                              │
+        ¿cada frase tiene cita literal y cifras correctas? ── no ──► ticket
+                                              │ sí
+                                  respuesta con evidencia
+```
+
+El recorrido está en un solo archivo: [`backend/app/asistente.py`](backend/app/asistente.py).
 
 | Parte | Herramienta |
 |---|---|
-| API | Python, FastAPI |
-| Modelo de lenguaje | API de Claude |
-| Búsqueda por significado | PostgreSQL con pgvector |
-| Interfaz | React, TypeScript |
-| Entorno local | Docker |
+| API | Python, FastAPI, psycopg |
+| Datos y vectores | PostgreSQL 17 con pgvector, en Docker |
+| Embeddings | multilingual-e5-small, local y sin costo |
+| Redacción | API de Claude, con la función de citas |
+| Interfaz | React, TypeScript, Vite |
 
-## Flujo
+## Ejecutarlo
 
-```text
-Pregunta ──► Buscar fragmentos ──► ¿Hay respaldo? ──sí──► Respuesta con cita
-                                         │
-                                         no ──► Ticket para una persona
+Necesitas Docker, [uv](https://docs.astral.sh/uv/) y Node.js 22 o posterior. Usa los puertos 5433, 8010 y 5175.
+
+**1. Configuración.** Copia `.env.example` como `.env` y cambia la contraseña en las **dos** líneas donde aparece.
+
+```powershell
+Copy-Item .env.example .env
 ```
 
-## Plan de trabajo
+**2. Base de datos.**
 
-- [ ] Escribir entre 10 y 15 documentos ficticios de preguntas frecuentes
-- [ ] Preparar 40 preguntas de prueba: 30 con respuesta en los documentos y 10 sin ella
-- [ ] Cargar y dividir los documentos
-- [ ] Implementar la búsqueda y medir si trae el fragmento correcto
-- [ ] Generar la respuesta con cita
-- [ ] Derivar a un ticket cuando no haya respaldo
-- [ ] Crear la interfaz de chat
-- [ ] Publicar los resultados de la prueba, incluidos los errores
+```powershell
+docker compose up -d --wait
+```
 
-## Cómo se evaluará
+**3. API.** La primera vez descarga el modelo de embeddings (135 MB) y carga los documentos.
 
-| Medida | Qué comprueba |
-|---|---|
-| Fragmento correcto recuperado | Que la búsqueda encuentre la fuente |
-| Respuesta respaldada por la cita | Que no invente |
-| Derivación correcta | Que las 10 preguntas sin respuesta terminen en ticket |
+```powershell
+cd backend
+uv sync
+uv run python -m app.descargar_modelo
+uv run python -m app.semilla
+uv run uvicorn app.main:app --port 8010
+```
 
-Los resultados se publicarán aquí cuando existan. Las claves de la API van en variables de entorno y nunca en el repositorio.
+**4. Interfaz**, en otra terminal.
+
+```powershell
+cd web
+npm install
+npm run dev
+```
+
+Abre <http://localhost:5175>. La documentación de la API está en <http://127.0.0.1:8010/docs>.
+
+Sin clave funciona en **modo simulado**: copia la frase que más palabras comparte con la pregunta. Sirve para recorrer la aplicación, no para juzgar la calidad de las respuestas.
+
+### Usar Claude
+
+Cuesta dinero: lee [docs/costos.md](docs/costos.md). Crea la clave en la [consola de Claude](https://platform.claude.com), escríbela en `ANTHROPIC_API_KEY` dentro del `.env`, pon `GENERADOR=claude` y reinicia la API. La aplicación deja de llamar al modelo al llegar a `LIMITE_GASTO_USD`.
+
+## Pruebas y evaluación
+
+```powershell
+cd backend
+uv run pytest                                # no llama a la API; usa la base asistente_test
+uv run python -m evaluacion.recuperacion     # mide la búsqueda, gratis
+uv run python -m evaluacion.respuestas       # muestra el costo estimado, no llama a la API
+uv run python -m evaluacion.respuestas --confirmar-costo   # mide el modelo real, CUESTA
+```
+
+```powershell
+cd web
+npm test
+node capturas.mjs    # recorre la aplicación en un navegador y revisa la accesibilidad con axe
+```
+
+## Límites conocidos
+
+- **No tiene inicio de sesión.** Cualquiera que llegue a la API puede ver tickets y cambiar documentos. Es para uso local; no se debe publicar así.
+- El filtro comprueba que la cita exista, no que la frase la interprete bien. Eso requiere revisión humana.
+- Una negación ignorada o una condición omitida puede pasar el filtro si no cambia una cifra.
+- La detección de documentos con órdenes es una heurística, y uno de los casos de prueba la evade a propósito. Ver [docs/seguridad.md](docs/seguridad.md).
+- Cada pregunta es independiente: no recuerda la anterior.
+- 40 preguntas son pocas: una sola cambia el resultado entre 3 y 10 puntos.
+
+## Documentación
+
+[Plan y decisiones](docs/plan.md) · [Resultados y errores](docs/resultados.md) · [Costos](docs/costos.md) · [Seguridad](docs/seguridad.md) · [Guía de aprendizaje](docs/aprendizaje.md)
 
 ## Autora
 

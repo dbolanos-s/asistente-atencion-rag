@@ -18,7 +18,11 @@ export function Tickets() {
     <section className="pagina">
       <h1>Tickets</h1>
       <p className="entradilla">Preguntas que el asistente no contestó porque les faltaba respaldo.</p>
-      {error && <p className="aviso-error" role="alert">{error}</p>}
+      {error && (
+        <p className="aviso-error" role="alert">
+          {error}
+        </p>
+      )}
       <div className="filtros" role="group" aria-label="Mostrar">
         <button type="button" aria-pressed={filtro === "pendientes"} onClick={() => setFiltro("pendientes")}>
           Pendientes ({pendientes.length})
@@ -70,7 +74,7 @@ function FichaTicket({ ticket, alGuardar }: { ticket: Ticket; alGuardar: () => v
       </header>
       <h2>{ticket.pregunta}</h2>
       <p className="ticket-datos">
-        {textoMotivo(ticket.motivo)}. Creado el {fecha(ticket.creado_en)}.
+        {textoMotivo(ticket.motivo)}. Creado el {fecha(ticket.creado_en)}
       </p>
       <form onSubmit={guardar}>
         <label>

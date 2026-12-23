@@ -108,7 +108,15 @@ test("no muestra el aviso cuando responde Claude", async () => {
 test("volver a probar informa lo que sigue pendiente y lo que se cubrió", async () => {
   rutas["GET /api/huecos"] = () => [
     200,
-    [{ tema: "¿Van a Perú?", tickets: [{ id: 1, pregunta: "¿Van a Perú?" }, { id: 2, pregunta: "¿Y a Lima?" }] }],
+    [
+      {
+        tema: "¿Van a Perú?",
+        tickets: [
+          { id: 1, pregunta: "¿Van a Perú?" },
+          { id: 2, pregunta: "¿Y a Lima?" },
+        ],
+      },
+    ],
   ];
   rutas["POST /api/huecos/probar"] = (cuerpo) => {
     expect(cuerpo).toEqual({ ticket_ids: [1, 2] });

@@ -97,8 +97,7 @@ export const api = {
   actualizarTicket: (id: number, estado: EstadoTicket, nota: string) =>
     pedir<Ticket>(`/tickets/${id}`, json("PATCH", { estado, nota })),
   huecos: () => pedir<Hueco[]>("/huecos"),
-  probarHueco: (ticket_ids: number[]) =>
-    pedir<ResultadoPrueba[]>("/huecos/probar", json("POST", { ticket_ids })),
+  probarHueco: (ticket_ids: number[]) => pedir<ResultadoPrueba[]>("/huecos/probar", json("POST", { ticket_ids })),
   documentos: () => pedir<Documento[]>("/documentos"),
   documento: (id: number) => pedir<Documento>(`/documentos/${id}`),
   cargarDocumento: (archivo: File, reemplazar = false) => {
