@@ -83,7 +83,9 @@ def test_un_hueco_se_cierra_solo_cuando_el_documento_nuevo_responde(api):
 
 def test_reemplazar_un_documento_no_deja_fragmentos_viejos(api):
     subir(api, "prueba.md", "# Prueba\n## A\nTexto viejo.\n## B\nOtro.")
-    r = subir(api, "prueba.md", "# Prueba\n## A\nTexto nuevo.")
+    nuevo = {"archivo": ("prueba.md", "# Prueba\n## A\nTexto nuevo.")}
+    assert api.post("/api/documentos", files=nuevo).status_code == 409
+    r = api.post("/api/documentos?reemplazar=true", files=nuevo)
     assert r.status_code == 201 and r.json()["fragmentos"] == 1
     assert len(api.get("/api/documentos").json()) == 14
 

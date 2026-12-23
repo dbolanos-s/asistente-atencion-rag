@@ -86,6 +86,10 @@ def obtener(conexion: Connection, documento_id: int) -> dict | None:
     ).fetchone()
 
 
+def existe(conexion: Connection, nombre: str) -> bool:
+    return conexion.execute("SELECT 1 FROM documentos WHERE nombre = %s", (nombre,)).fetchone() is not None
+
+
 def publicar(conexion: Connection, documento_id: int) -> dict | None:
     conexion.execute("UPDATE documentos SET estado = 'publicado' WHERE id = %s", (documento_id,))
     return obtener(conexion, documento_id)
