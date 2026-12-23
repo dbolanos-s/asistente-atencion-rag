@@ -1,0 +1,33 @@
+[project]
+name = "asistente-atencion-rag"
+version = "0.1.0"
+description = "Asistente de atención al cliente que solo responde con evidencia"
+requires-python = ">=3.12"
+dependencies = [
+    "anthropic>=2.25,<3",
+    "fastapi>=0.168,<0.169",
+    "numpy>=2.1",
+    "onnxruntime>=1.32,<2",
+    "pgvector>=0.5,<0.6",
+    "psycopg[binary,pool]>=3.3,<4",
+    "pydantic-settings>=2.6",
+    "python-multipart>=0.0.20",
+    "tokenizers>=1.0,<2",
+    "uvicorn>=0.34",
+]
+
+[dependency-groups]
+dev = ["pytest>=8", "httpx>=0.28", "ruff>=0.9"]
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[tool.ruff]
+line-length = 120
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
